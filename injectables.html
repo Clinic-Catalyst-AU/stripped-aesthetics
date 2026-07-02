@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stripped Aesthetics | Private Injectable Gallery</title>
+<meta name="description" content="A private gallery for current Stripped Aesthetics clients. Injectable before and after photography by Nurse Chanel.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink-brand:#5A5646;
+  --ink-brand-deep:#44412F;
+  --ink-brand-dark:#2E2C1E;
+  --beige:#D8D4C4;
+  --cream:#FAFAFA;
+  --cream-warm:#F1EFE7;
+  --ink:#1A1A1A;
+  --muted:#7A776A;
+  --hairline:rgba(90,86,70,0.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Cormorant Garamond',serif;color:var(--ink);background:var(--cream);line-height:1.7;font-size:18px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{max-width:100%;display:block}
+
+.mockup-chip{position:fixed;top:1rem;right:1rem;background:var(--ink-brand);color:var(--cream);padding:0.4rem 0.9rem;border-radius:30px;font-family:'Inter',sans-serif;font-size:0.6rem;letter-spacing:2.5px;text-transform:uppercase;z-index:200;font-weight:500;box-shadow:0 4px 16px rgba(90,86,70,0.25)}
+
+/* GATE */
+.gate{position:fixed;inset:0;z-index:300;background:var(--ink-brand-dark);color:var(--cream);display:flex;align-items:center;justify-content:center;padding:2rem;overflow:hidden}
+.gate::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(216,212,196,0.12),transparent 70%)}
+.gate-inner{position:relative;z-index:1;max-width:540px;text-align:center}
+.gate-mark{font-family:'Forum',serif;font-size:1.8rem;letter-spacing:7px;color:var(--beige);margin-bottom:2.6rem}
+.gate-eyebrow{font-family:'Inter',sans-serif;font-size:0.6rem;letter-spacing:5px;text-transform:uppercase;color:var(--beige);margin-bottom:1.6rem;font-weight:500;display:flex;align-items:center;justify-content:center;gap:1.2rem}
+.gate-eyebrow::before,.gate-eyebrow::after{content:"";width:30px;height:1px;background:var(--beige);opacity:0.5}
+.gate h1{font-family:'Forum',serif;font-size:clamp(2.4rem,5vw,4rem);line-height:1;color:var(--cream);margin-bottom:1.6rem;font-weight:400;letter-spacing:-0.5px}
+.gate h1 .italic{font-style:italic;color:var(--beige)}
+.gate-lede{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(250,250,250,0.78);line-height:1.55;margin-bottom:3rem;max-width:440px;margin-left:auto;margin-right:auto}
+.gate-field{position:relative;margin-bottom:1.8rem}
+.gate-field label{display:block;font-family:'Inter',sans-serif;font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--beige);margin-bottom:0.7rem;font-weight:500}
+.gate-field input{width:100%;padding:1rem 0;background:transparent;border:none;border-bottom:1px solid rgba(216,212,196,0.3);font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);outline:none;letter-spacing:2px;text-align:center;transition:border-color 0.2s}
+.gate-field input:focus{border-bottom-color:var(--beige)}
+.gate-btn{font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;font-weight:500;padding:1.2rem 2.4rem;background:var(--beige);color:var(--ink-brand-dark);transition:all 0.25s;margin-top:0.8rem}
+.gate-btn:hover{background:var(--cream);padding-left:2.8rem;padding-right:2.8rem}
+.gate-error{font-family:'Inter',sans-serif;font-size:0.7rem;letter-spacing:1.5px;color:#d99a9a;margin-top:1.4rem;display:none;font-style:italic;font-family:'Cormorant Garamond',serif;letter-spacing:0;font-size:0.95rem}
+.gate-error.show{display:block}
+.gate-foot{margin-top:3rem;font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(216,212,196,0.45);font-weight:500}
+.gate-foot a{color:var(--beige);border-bottom:1px solid rgba(216,212,196,0.4)}
+
+body.unlocked .gate{display:none}
+
+/* SHELL */
+nav{padding:1.4rem 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-bottom:1px solid var(--hairline);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(250,250,250,0.92)}
+nav .mark{font-family:'Forum',serif;font-size:1.5rem;letter-spacing:5px;color:var(--ink-brand-dark)}
+nav .right{font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:500;display:flex;gap:2rem;align-items:center}
+nav .right a:hover{color:var(--ink-brand)}
+@media(max-width:768px){nav{padding:1.2rem 1.5rem}nav .right span{display:none}}
+
+/* HERO */
+.gallery-hero{padding:8rem 3rem 4rem;background:var(--cream-warm);text-align:center;border-bottom:1px solid var(--hairline)}
+.gallery-hero .eyebrow{font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--ink-brand);margin-bottom:1.8rem;font-weight:500;display:inline-flex;align-items:center;gap:1.2rem}
+.gallery-hero .eyebrow::before,.gallery-hero .eyebrow::after{content:"";width:30px;height:1px;background:var(--ink-brand);opacity:0.4}
+.gallery-hero h1{font-family:'Forum',serif;font-size:clamp(2.6rem,6vw,5rem);color:var(--ink-brand-dark);font-weight:400;letter-spacing:-0.5px;line-height:1;margin-bottom:1.6rem}
+.gallery-hero h1 .italic{font-style:italic;color:var(--ink-brand)}
+.gallery-hero p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.55;font-weight:300}
+@media(max-width:768px){.gallery-hero{padding:4.5rem 1.5rem 2.5rem}}
+
+/* NOTICE */
+.notice{padding:2.5rem 3rem;background:var(--ink-brand-dark);color:rgba(250,250,250,0.78);text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.02rem;line-height:1.6;border-bottom:1px solid rgba(216,212,196,0.1)}
+.notice strong{color:var(--beige);font-style:normal;font-family:'Inter',sans-serif;font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:0.6rem;font-weight:500}
+.notice .inner{max-width:780px;margin:0 auto}
+@media(max-width:768px){.notice{padding:2rem 1.5rem}}
+
+/* FILTERS */
+.filters{padding:3rem 3rem 0;display:flex;gap:0;justify-content:center;flex-wrap:wrap;background:var(--cream);font-family:'Inter',sans-serif}
+.filter{padding:0.9rem 1.6rem;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid transparent;cursor:pointer;transition:all 0.2s}
+.filter:hover{color:var(--ink-brand-dark)}
+.filter.active{color:var(--ink-brand-dark);border-bottom-color:var(--ink-brand-dark)}
+@media(max-width:768px){.filters{padding:2rem 1rem 0;gap:0.2rem}.filter{padding:0.7rem 1rem;font-size:0.58rem}}
+
+/* GALLERY */
+.gallery{padding:4rem 3rem 8rem;background:var(--cream)}
+.gallery-grid{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
+.ba-card{background:var(--cream);border:1px solid var(--hairline);overflow:hidden;transition:all 0.3s}
+.ba-card:hover{border-color:var(--ink-brand);transform:translateY(-4px);box-shadow:0 24px 60px rgba(90,86,70,0.12)}
+.ba-img{position:relative;aspect-ratio:4/5;background:linear-gradient(135deg,var(--ink-brand-deep) 0%,var(--ink-brand) 100%);display:flex;align-items:center;justify-content:center;color:var(--beige);text-align:center;padding:2rem;overflow:hidden}
+.ba-img::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(216,212,196,0.12),transparent 70%)}
+.ba-img-label{position:relative;z-index:1}
+.ba-img-label .tag{font-family:'Inter',sans-serif;font-size:0.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(216,212,196,0.65);margin-bottom:0.7rem;font-weight:500}
+.ba-img-label .title{font-family:'Forum',serif;font-size:1.05rem;color:var(--beige);line-height:1.3;margin-bottom:0.5rem}
+.ba-img-label .note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.78rem;color:rgba(216,212,196,0.55);line-height:1.45;max-width:200px;margin:0 auto}
+.ba-img-split{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;z-index:1}
+.ba-img-split > div{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:1rem;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--beige);font-weight:500;background:linear-gradient(to bottom,transparent 70%,rgba(26,26,26,0.55))}
+.ba-img-split > div:first-child{border-right:1px solid rgba(216,212,196,0.25)}
+.ba-body{padding:1.6rem;font-family:'Cormorant Garamond',serif}
+.ba-body .ba-meta{font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink-brand);margin-bottom:0.5rem;font-weight:500}
+.ba-body h3{font-family:'Forum',serif;font-size:1.2rem;color:var(--ink-brand-dark);font-weight:400;margin-bottom:0.6rem;letter-spacing:-0.2px}
+.ba-body p{font-size:0.95rem;color:var(--muted);line-height:1.55;font-style:italic}
+@media(max-width:1024px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.gallery-grid{grid-template-columns:1fr;gap:1.6rem}.gallery{padding:3rem 1.5rem 5rem}}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(250,250,250,0.5);padding:4rem 3rem 2rem;font-family:'Inter',sans-serif;font-size:0.8rem;text-align:center}
+footer .mark{font-family:'Forum',serif;font-size:1.5rem;letter-spacing:5px;color:var(--beige);margin-bottom:1.4rem;display:inline-block}
+footer p{font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(250,250,250,0.5);max-width:480px;margin:0 auto 2rem}
+footer .small{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:rgba(250,250,250,0.3)}
+</style>
+</head>
+<body>
+
+<div class="mockup-chip">Concept · Stripped 2026</div>
+
+<!-- =========== PASSWORD GATE =========== -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-mark">STRIPPED</div>
+    <div class="gate-eyebrow">Client Access · Private</div>
+    <h1>A private gallery for <span class="italic">Stripped clients.</span></h1>
+    <p class="gate-lede">By Australian regulation, before-and-after photography of injectable treatments cannot be shown publicly. Enter the access code Nurse Chanel provided after your consultation.</p>
+
+    <div class="gate-field">
+      <label>Client Access Code</label>
+      <input type="password" id="pw" placeholder="•  •  •  •  •  •">
+    </div>
+    <button class="gate-btn" onclick="unlock()">Enter Gallery →</button>
+    <div class="gate-error" id="err">That code is not quite right. Please try again, or message us.</div>
+
+    <div class="gate-foot">Not yet a client? <a href="https://strippedaestheticsbooking.as.me/" target="_blank">Book a consultation</a></div>
+  </div>
+</div>
+
+<!-- =========== GALLERY =========== -->
+<nav>
+  <div class="mark">STRIPPED</div>
+  <div class="right">
+    <span>Private · Client Access</span>
+    <a href="https://www.strippedaesthetics.com.au/" target="_blank">← Stripped Aesthetics Home</a>
+  </div>
+</nav>
+
+<section class="gallery-hero">
+  <div class="eyebrow">Private Injectable Gallery · Client Access</div>
+  <h1>Real faces. <span class="italic">Real results.</span></h1>
+  <p>A private collection of injectable before and after photography from Nurse Chanel. Every client photographed gave written consent.</p>
+</section>
+
+<div class="notice">
+  <div class="inner">
+    <strong>About These Photographs</strong>
+    Injectable before-and-afters cannot be shown publicly under Australian regulations. This page exists for current Stripped Aesthetics clients only. Please do not share, screenshot, or republish.
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter active">All Treatments</button>
+  <button class="filter">Wrinkle Reduction</button>
+  <button class="filter">Volumising</button>
+</div>
+
+<section class="gallery">
+  <div class="gallery-grid">
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 01</div><div class="title">Lip Volumising</div><div class="note">Natural shape · single session</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Volumising · 2 weeks</div>
+        <h3>Lip Refinement</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 02</div><div class="title">Wrinkle Reduction</div><div class="note">Forehead + frown lines</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Wrinkle Reduction · 2 weeks</div>
+        <h3>Softened Expression Lines</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 03</div><div class="title">Cheek Volumising</div><div class="note">Subtle restoration</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Volumising · 4 weeks</div>
+        <h3>Cheek Restoration</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 04</div><div class="title">Crow's Feet</div><div class="note">Around the eyes</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Wrinkle Reduction · 2 weeks</div>
+        <h3>Eyes, Softened</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 05</div><div class="title">Jawline Filler</div><div class="note">Definition &amp; balance</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Volumising · 4 weeks</div>
+        <h3>Jawline Definition</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+    <article class="ba-card">
+      <div class="ba-img">
+        <div class="ba-img-split"><div>Before</div><div>After</div></div>
+        <div class="ba-img-label"><div class="tag">B&A · 06</div><div class="title">Tear Trough</div><div class="note">Under-eye hollow</div></div>
+      </div>
+      <div class="ba-body">
+        <div class="ba-meta">Volumising · 4 weeks</div>
+        <h3>Tear Trough Correction</h3>
+        <p>Client photo to be supplied - real results from a recent client go here.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer>
+  <span class="mark">STRIPPED</span>
+  <p>This is a private client gallery. Please keep these images between you and us. If you would like Nurse Chanel to walk you through any of these treatments at your next visit, just let us know.</p>
+  <p class="small">© Stripped Aesthetics · Concept Mockup · Clinic Catalyst</p>
+</footer>
+
+<script>
+const code = 'strippedaesthetics2026';
+
+function unlock(){
+  const input = document.getElementById('pw').value.trim().toLowerCase();
+  if(input === code){
+    document.body.classList.add('unlocked');
+    sessionStorage.setItem('stripped-unlocked','1');
+  } else {
+    document.getElementById('err').classList.add('show');
+    document.getElementById('pw').value = '';
+  }
+}
+
+if(sessionStorage.getItem('stripped-unlocked') === '1'){
+  document.body.classList.add('unlocked');
+}
+
+document.getElementById('pw').addEventListener('keypress', e => {
+  if(e.key === 'Enter') unlock();
+});
+
+document.querySelectorAll('.filter').forEach(f => {
+  f.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+    f.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
